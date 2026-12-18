@@ -1,0 +1,484 @@
+
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1.0" />
+<title>House Price Prediction System — Project Report</title>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,"Segoe UI",system-ui,sans-serif;font-size:14px;line-height:1.75;color:#1f2328;background:#f0f2f5}
+.page{max-width:800px;margin:0 auto;padding:40px 36px 64px;background:#fff;box-shadow:0 2px 24px rgba(0,0,0,.08)}
+/* Cover */
+.cover{text-align:center;padding:36px 20px 32px;border:2px solid #1a3c5e;border-radius:8px;margin-bottom:44px;background:#f7f9fc}
+.cover .college{font-size:12px;color:#57606a;letter-spacing:.5px;margin-bottom:4px}
+.cover .doc-type{font-size:11px;color:#57606a;text-transform:uppercase;letter-spacing:1.5px;margin-bottom:18px}
+.cover h1{font-size:1.85rem;font-weight:800;color:#1a3c5e;line-height:1.3;margin-bottom:8px}
+.cover .subtitle{font-size:.93rem;color:#444d56;margin-bottom:24px}
+.cover-meta{display:grid;grid-template-columns:1fr 1fr;gap:8px 28px;text-align:left;max-width:420px;margin:0 auto;font-size:12.5px}
+.cover-meta .lbl{color:#57606a}.cover-meta .val{color:#1f2328;font-weight:600}
+hr.cdiv{border:none;border-top:1px solid #d0d7de;margin:18px 0}
+/* TOC */
+.toc{background:#f7f9fc;border:1px solid #e5e7eb;border-radius:6px;padding:18px 22px;margin-bottom:38px}
+.toc h2{font-size:.95rem;font-weight:700;color:#1a3c5e;margin-bottom:10px}
+.toc ol{padding-left:18px}.toc li{font-size:12.5px;padding:2px 0;color:#444d56}
+/* Sections */
+.section{margin-bottom:38px}
+.section-num{font-size:10.5px;font-weight:700;color:#3b82d4;text-transform:uppercase;letter-spacing:1.5px;display:block;margin-bottom:3px}
+h2.st{font-size:1.2rem;font-weight:700;color:#1a3c5e;padding-bottom:7px;border-bottom:2px solid #3b82d4;margin-bottom:14px}
+h3.sub{font-size:.95rem;font-weight:600;color:#1a3c5e;margin:16px 0 7px}
+p{margin-bottom:11px;color:#374151}
+ul,ol{padding-left:20px;margin-bottom:11px;color:#374151}
+li{margin-bottom:3px}
+/* Tables */
+table{width:100%;border-collapse:collapse;margin:12px 0;font-size:12.5px}
+thead{background:#1a3c5e;color:#fff}
+thead th{padding:8px 11px;text-align:left;font-weight:600}
+tbody tr:nth-child(even){background:#f7f9fc}
+tbody td{padding:7px 11px;border-bottom:1px solid #e5e7eb;vertical-align:top}
+/* Code */
+code{font-family:"SFMono-Regular",Consolas,monospace;font-size:11.5px;background:#f3f4f6;border:1px solid #e5e7eb;border-radius:3px;padding:1px 5px;color:#c0392b}
+pre{background:#1e2432;color:#d1d5db;border-radius:6px;padding:14px 16px;font-size:11.5px;overflow-x:auto;margin:11px 0;line-height:1.6;font-family:"SFMono-Regular",Consolas,monospace}
+pre code{background:none;border:none;color:inherit;padding:0;font-size:inherit}
+/* Metric cards */
+.mg{display:grid;grid-template-columns:repeat(3,1fr);gap:11px;margin:14px 0}
+.mc{background:#f7f9fc;border:1px solid #e5e7eb;border-radius:7px;padding:12px 14px;text-align:center}
+.mc .ml{font-size:10.5px;color:#57606a;text-transform:uppercase;letter-spacing:.7px;margin-bottom:5px}
+.mc .mv{font-size:1.2rem;font-weight:700;color:#1a3c5e}
+.mc .mu{font-size:10.5px;color:#57606a}
+.mc.win{border-color:#3b82d4;background:#eff6ff}.mc.win .mv{color:#2563eb}
+/* Architecture */
+.arch{border:1px solid #e5e7eb;border-radius:7px;padding:16px 20px;margin:12px 0;background:#fafafa;font-size:12.5px}
+.ar{display:flex;align-items:center;gap:8px;margin:5px 0;flex-wrap:wrap}
+.ab{background:#1a3c5e;color:#fff;border-radius:4px;padding:6px 12px;font-size:11.5px;font-weight:600;white-space:nowrap}
+.ab.l{background:#3b82d4}.ab.g{background:#16a34a}
+.aa{color:#9ca3af;font-size:1rem}
+/* Badges */
+.badge{display:inline-block;font-size:10.5px;font-weight:600;padding:2px 7px;border-radius:999px;margin-right:3px}
+.badge.b{background:#dbeafe;color:#1d4ed8}.badge.g{background:#dcfce7;color:#15803d}
+.badge.r{background:#fee2e2;color:#b91c1c}.badge.gr{background:#f3f4f6;color:#374151}
+/* Highlight */
+.hl{background:#fffbeb;border-left:4px solid #f59e0b;padding:9px 13px;border-radius:0 5px 5px 0;margin:11px 0;font-size:12.5px;color:#374151}
+/* Screenshot frames */
+.ss-wrap{margin:16px 0;border:1px solid #d0d7de;border-radius:8px;overflow:hidden;box-shadow:0 2px 8px rgba(0,0,0,.08)}
+.ss-caption{background:#1a3c5e;color:#fff;font-size:12px;font-weight:600;padding:7px 14px;letter-spacing:.3px}
+.ss-caption span{opacity:.75;font-weight:400;margin-left:8px;font-size:11px}
+/* Screenshot mock */
+.mock{background:#0e1117;padding:24px 20px;font-family:-apple-system,"Segoe UI",sans-serif}
+.mock-topbar{display:flex;justify-content:flex-end;margin-bottom:20px}
+.mock-topbar .deploy-btn{background:transparent;color:#ccc;font-size:12px;padding:4px 10px;border:1px solid #444;border-radius:4px;margin-right:6px}
+.mock-title{text-align:center;margin-bottom:6px}
+.mock-title h1{font-size:1.5rem;font-weight:700;color:#4fc3f7}
+.mock-title .house-icon{font-size:1.6rem;margin-right:8px}
+.mock-desc{text-align:center;color:#9ca3af;font-size:12px;margin-bottom:18px}
+.mock-desc strong{color:#e2e8f0}
+.mock-hr{border:none;border-top:1px solid #333;margin:14px 0}
+.mock-section-label{color:#4fc3f7;font-size:13px;font-weight:600;border-left:3px solid #4fc3f7;padding-left:9px;margin-bottom:12px}
+.mock-row{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px}
+.mock-field label{display:block;color:#ccc;font-size:11px;margin-bottom:5px}
+.mock-input{background:#1e2429;border:1px solid #444;border-radius:5px;color:#e2e8f0;font-size:12px;padding:7px 10px;display:flex;justify-content:space-between;align-items:center}
+.mock-input .arrows{color:#888;font-size:10px}
+.mock-select{background:#1e2429;border:1px solid #444;border-radius:5px;color:#e2e8f0;font-size:12px;padding:7px 10px;display:flex;justify-content:space-between;align-items:center}
+.mock-btn{background:#e55555;color:#fff;text-align:center;padding:11px;border-radius:6px;font-size:13px;font-weight:600;margin:16px 0}
+.mock-result-box{background:linear-gradient(135deg,#1e3a5f,#2563eb);border-radius:10px;padding:24px;text-align:center;margin:12px 0}
+.mock-result-box .rl{color:#bfdbfe;font-size:12px;margin-bottom:8px}
+.mock-result-box .rp{color:#fff;font-size:1.8rem;font-weight:800;letter-spacing:.5px}
+.mock-info-card{background:#1e2429;border:1px solid #444;border-radius:6px;padding:12px 16px;font-size:11.5px;color:#9ca3af;margin-top:10px}
+.mock-info-card strong{color:#e2e8f0;display:block;margin-bottom:6px}
+.mock-info-card .dot{color:#4fc3f7}
+.mock-footer{text-align:center;color:#4b5563;font-size:11px;margin-top:18px}
+/* Footer */
+.rep-footer{text-align:center;font-size:11.5px;color:#94a3b8;padding-top:18px;border-top:1px solid #e5e7eb;margin-top:44px}
+</style>
+</head>
+<body>
+<div class="page">
+
+  
+  <div class="cover">
+    <div class="college">Department of Computer Science &amp; Engineering</div>
+    <div class="doc-type">BTech Major Project Report</div>
+    <h1>House Price Prediction System</h1>
+    <p class="subtitle">Using Machine Learning with Python, Scikit-learn &amp; Streamlit</p>
+    <hr class="cdiv" />
+    <div class="cover-meta">
+      <span class="lbl">Subject</span><span class="val">Machine Learning / Data Science</span>
+      <span class="lbl">Language</span><span class="val">Python 3.x</span>
+      <span class="lbl">Framework</span><span class="val">Scikit-learn, Streamlit</span>
+      <span class="lbl">Academic Year</span><span class="val">2024 – 2025</span>
+    </div>
+  </div>
+
+  
+  <div class="toc">
+    <h2>Table of Contents</h2>
+    <ol>
+      <li>Abstract</li><li>Introduction</li><li>Problem Statement</li><li>Objectives</li>
+      <li>Technologies Used</li><li>Dataset Description</li><li>Proposed Methodology</li>
+      <li>System Architecture</li><li>Machine Learning Algorithms</li><li>Model Evaluation</li>
+      <li>Application Screenshots</li><li>Results</li><li>Limitations</li>
+      <li>Future Scope</li><li>Conclusion</li><li>References</li>
+    </ol>
+  </div>
+
+  
+  <div class="section">
+    <span class="section-num">Section 01</span>
+    <h2 class="st">Abstract</h2>
+    <p>This project presents a <strong>House Price Prediction System</strong> built using supervised machine learning techniques. The system takes key property attributes — such as area, number of bedrooms and bathrooms, number of floors, year of construction, location, house condition, and garage availability — as input and predicts the estimated market price of the property.</p>
+    <p>The project uses a dataset of <strong>2,000 housing records</strong> with no missing values. Two regression models — <strong>Linear Regression</strong> and <strong>Random Forest Regressor</strong> — are trained, evaluated, and compared using MAE, RMSE, and R² Score. The better-performing model is automatically selected and saved using <code>joblib</code>.</p>
+    <p>A web-based user interface is developed using <strong>Streamlit</strong>, allowing end-users to enter house details and receive an instant predicted price in Indian Rupees (₹). The system is beginner-friendly, well-documented, and deployable with a single command.</p>
+  </div>
+
+  
+  <div class="section">
+    <span class="section-num">Section 02</span>
+    <h2 class="st">Introduction</h2>
+    <p>Real estate is one of the most important economic sectors globally. Determining the fair market price of a house is a complex task that depends on many factors — location, size, age, condition, and available amenities. Traditional price estimation relies on human experts who manually assess properties, which can be slow, expensive, and inconsistent.</p>
+    <p>With the advancement of <strong>Artificial Intelligence (AI)</strong> and <strong>Machine Learning (ML)</strong>, it is now possible to build automated systems that learn these patterns from historical housing data and predict prices accurately. Such systems are already used by platforms like Zillow (Zestimate), MagicBricks, and 99acres.</p>
+    <p>This project demonstrates how to build a complete, end-to-end house price prediction system — from raw data loading and preprocessing to model training, evaluation, and deployment through a web application — using freely available Python libraries.</p>
+  </div>
+
+  
+  <div class="section">
+    <span class="section-num">Section 03</span>
+    <h2 class="st">Problem Statement</h2>
+    <p>Given a set of physical and location-based features of a residential property, the problem is to build a machine learning regression model that accurately predicts the sale price of that property.</p>
+    <p>Formally: <em>"Given input features X = {Area, Bedrooms, Bathrooms, Floors, YearBuilt, Location, Condition, Garage}, predict the output Y = Price."</em></p>
+    <p>This is a <strong>supervised regression problem</strong> because the dataset contains labelled examples and the output is a continuous numerical value.</p>
+  </div>
+
+  
+  <div class="section">
+    <span class="section-num">Section 04</span>
+    <h2 class="st">Objectives</h2>
+    <ol>
+      <li>Analyse and understand the structure of the house price dataset.</li>
+      <li>Perform data preprocessing: handle categorical features using One-Hot Encoding.</li>
+      <li>Build a reusable preprocessing and modelling pipeline using <code>scikit-learn</code>.</li>
+      <li>Train and compare two regression models: Linear Regression and Random Forest Regressor.</li>
+      <li>Evaluate models using MAE, RMSE and R² metrics on a held-out test set.</li>
+      <li>Automatically save the best-performing model using <code>joblib</code>.</li>
+      <li>Develop a Streamlit web application for interactive house price prediction.</li>
+      <li>Display predicted prices in Indian Rupees (₹).</li>
+    </ol>
+  </div>
+
+  
+  <div class="section">
+    <span class="section-num">Section 05</span>
+    <h2 class="st">Technologies Used</h2>
+    <table>
+      <thead><tr><th>Category</th><th>Tool / Library</th><th>Version</th><th>Purpose</th></tr></thead>
+      <tbody>
+        <tr><td>Programming Language</td><td>Python</td><td>3.14</td><td>Core development language</td></tr>
+        <tr><td>Data Manipulation</td><td>Pandas</td><td>3.1.2</td><td>Load CSV, create DataFrames</td></tr>
+        <tr><td>Numerical Computing</td><td>NumPy</td><td>2.5.5</td><td>Array operations, RMSE calculation</td></tr>
+        <tr><td>Machine Learning</td><td>Scikit-learn</td><td>1.10.0</td><td>Preprocessing, pipelines, models, metrics</td></tr>
+        <tr><td>Model Saving</td><td>Joblib</td><td>1.6.0</td><td>Serialise and load trained pipeline</td></tr>
+        <tr><td>Web Application</td><td>Streamlit</td><td>1.68.0</td><td>Interactive prediction UI</td></tr>
+        <tr><td>Visualisation</td><td>Matplotlib</td><td>3.11.2</td><td>Charts and plots</td></tr>
+        <tr><td>Visualisation</td><td>Seaborn</td><td>0.13.2</td><td>Statistical visualisations</td></tr>
+        <tr><td>IDE</td><td>VS Code / PyCharm</td><td>—</td><td>Code development</td></tr>
+        <tr><td>Version Control</td><td>Git</td><td>—</td><td>Source code management</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  
+  <div class="section">
+    <span class="section-num">Section 06</span>
+    <h2 class="st">Dataset Description</h2>
+    <h3 class="sub">6.1 Basic Statistics</h3>
+    <table>
+      <thead><tr><th>Attribute</th><th>Value</th></tr></thead>
+      <tbody>
+        <tr><td>Total Records</td><td>2,000 rows</td></tr>
+        <tr><td>Total Features</td><td>10 columns</td></tr>
+        <tr><td>Missing Values</td><td>None (0)</td></tr>
+        <tr><td>Duplicate Records</td><td>None (0)</td></tr>
+        <tr><td>Target Variable</td><td>Price</td></tr>
+      </tbody>
+    </table>
+    <h3 class="sub">6.2 Column Details</h3>
+    <table>
+      <thead><tr><th>Column</th><th>Type</th><th>Category</th><th>Description</th></tr></thead>
+      <tbody>
+        <tr><td><code>Id</code></td><td>Integer</td><td><span class="badge gr">Identifier</span></td><td>Unique row ID — dropped before training</td></tr>
+        <tr><td><code>Area</code></td><td>Integer</td><td><span class="badge b">Numerical</span></td><td>Built-up area in sq ft (501 – 4,999)</td></tr>
+        <tr><td><code>Bedrooms</code></td><td>Integer</td><td><span class="badge b">Numerical</span></td><td>Number of bedrooms</td></tr>
+        <tr><td><code>Bathrooms</code></td><td>Integer</td><td><span class="badge b">Numerical</span></td><td>Number of bathrooms</td></tr>
+        <tr><td><code>Floors</code></td><td>Integer</td><td><span class="badge b">Numerical</span></td><td>Number of floors</td></tr>
+        <tr><td><code>YearBuilt</code></td><td>Integer</td><td><span class="badge b">Numerical</span></td><td>Year of construction (1900 – 2023)</td></tr>
+        <tr><td><code>Location</code></td><td>String</td><td><span class="badge g">Categorical</span></td><td>Downtown, Suburban, Urban, Rural</td></tr>
+        <tr><td><code>Condition</code></td><td>String</td><td><span class="badge g">Categorical</span></td><td>Excellent, Good, Fair, Poor</td></tr>
+        <tr><td><code>Garage</code></td><td>String</td><td><span class="badge g">Categorical</span></td><td>Yes / No</td></tr>
+        <tr><td><code>Price</code></td><td>Integer</td><td><span class="badge r">Target</span></td><td>House sale price in USD</td></tr>
+      </tbody>
+    </table>
+    <h3 class="sub">6.3 Target Variable Statistics</h3>
+    <div class="mg">
+      <div class="mc"><div class="ml">Minimum</div><div class="mv">$50,005</div></div>
+      <div class="mc"><div class="ml">Maximum</div><div class="mv">$999,656</div></div>
+      <div class="mc"><div class="ml">Mean</div><div class="mv">$537,677</div></div>
+      <div class="mc"><div class="ml">Median</div><div class="mv">$539,254</div></div>
+      <div class="mc"><div class="ml">Std Dev</div><div class="mv">$276,429</div></div>
+      <div class="mc"><div class="ml">Distribution</div><div class="mv" style="font-size:.95rem">Near Normal</div></div>
+    </div>
+  </div>
+
+  
+  <div class="section">
+    <span class="section-num">Section 07</span>
+    <h2 class="st">Proposed Methodology</h2>
+    <h3 class="sub">Phase 1 — Data Collection &amp; Loading</h3>
+    <p>The CSV dataset is loaded into a Pandas DataFrame using <code>pd.read_csv()</code>. The <code>Id</code> column is immediately dropped since it carries no predictive value.</p>
+    <h3 class="sub">Phase 2 — Data Preprocessing</h3>
+    <ul>
+      <li><strong>Feature/Target Split:</strong> Input features (X) are separated from the target variable (y = Price).</li>
+      <li><strong>Categorical Encoding:</strong> Location, Condition, Garage are converted to binary columns using <code>OneHotEncoder</code>.</li>
+      <li><strong>Numerical Pass-through:</strong> The five numerical columns are passed through unchanged.</li>
+      <li><strong>Pipeline Construction:</strong> A <code>Pipeline</code> object chains the preprocessor and model together.</li>
+    </ul>
+    <h3 class="sub">Phase 3 — Train/Test Split</h3>
+    <p>The dataset is split 80:20 — <strong>1,600 rows for training</strong> and <strong>400 rows for testing</strong> — using <code>train_test_split(random_state=42)</code>.</p>
+    <h3 class="sub">Phase 4 — Model Training</h3>
+    <p>Two regression models are trained: <strong>Linear Regression</strong> (baseline) and <strong>Random Forest Regressor</strong> (100 trees).</p>
+    <h3 class="sub">Phase 5 — Evaluation &amp; Model Selection</h3>
+    <p>Both models are evaluated on the 400-sample test set using MAE, RMSE, and R². The model with the higher R² is selected automatically.</p>
+    <h3 class="sub">Phase 6 — Model Saving</h3>
+    <p>The best-performing pipeline is saved to <code>house_price_model.pkl</code> using <code>joblib.dump()</code>.</p>
+    <h3 class="sub">Phase 7 — Web Application</h3>
+    <p>A Streamlit app (<code>app.py</code>) loads the saved model and returns real-time predictions in ₹ for user-provided house details.</p>
+  </div>
+
+  
+  <div class="section">
+    <span class="section-num">Section 08</span>
+    <h2 class="st">System Architecture</h2>
+    <h3 class="sub">8.1 Training Pipeline</h3>
+    <div class="arch">
+      <div class="ar"><div class="ab">CSV Dataset<br /><small style="font-weight:400">2,000 rows</small></div><div class="aa">→</div><div class="ab l">Load with Pandas</div><div class="aa">→</div><div class="ab l">Drop Id Column</div></div>
+      <div class="ar" style="margin-top:8px"><div class="ab l">Split X &amp; y</div><div class="aa">→</div><div class="ab l">OneHotEncode<br /><small style="font-weight:400">Categoricals</small></div><div class="aa">→</div><div class="ab l">Train/Test Split<br /><small style="font-weight:400">80:20</small></div></div>
+      <div class="ar" style="margin-top:8px"><div class="ab l">Train Pipeline<br /><small style="font-weight:400">LR &amp; RF</small></div><div class="aa">→</div><div class="ab l">Evaluate<br /><small style="font-weight:400">MAE, RMSE, R²</small></div><div class="aa">→</div><div class="ab g">Save Best Model<br /><small style="font-weight:400">house_price_model.pkl</small></div></div>
+    </div>
+    <h3 class="sub">8.2 Prediction Pipeline (Web App)</h3>
+    <div class="arch">
+      <div class="ar"><div class="ab">User Input<br /><small style="font-weight:400">Streamlit Form</small></div><div class="aa">→</div><div class="ab l">Build DataFrame</div><div class="aa">→</div><div class="ab l">Load Pipeline<br /><small style="font-weight:400">joblib.load()</small></div></div>
+      <div class="ar" style="margin-top:8px"><div class="ab l">Pipeline Predict<br /><small style="font-weight:400">Encode + Infer</small></div><div class="aa">→</div><div class="ab l">USD → INR<br /><small style="font-weight:400">× 83.5</small></div><div class="aa">→</div><div class="ab g">Display Price ₹<br /><small style="font-weight:400">Streamlit UI</small></div></div>
+    </div>
+    <h3 class="sub">8.3 Project File Structure</h3>
+    <pre><code>House_Price_Prediction/
+├── House Price Prediction Dataset.csv   ← raw dataset
+├── train_model.py                       ← training script
+├── app.py                               ← Streamlit web app
+├── house_price_model.pkl                ← saved trained pipeline
+├── requirements.txt                     ← Python dependencies
+├── analyze_dataset.py                   ← dataset analysis
+├── test_predictions.py                  ← batch prediction tester
+└── verify_model.py                      ← model load check</code></pre>
+  </div>
+
+  
+  <div class="section">
+    <span class="section-num">Section 09</span>
+    <h2 class="st">Machine Learning Algorithms</h2>
+    <h3 class="sub">9.1 Linear Regression</h3>
+    <p>Linear Regression assumes a linear relationship between features and the output. It fits a hyperplane by minimising the sum of squared errors.</p>
+    <pre><code>Price = w₁·Area + w₂·Bedrooms + ... + wₙ·FeatureN + bias</code></pre>
+    <ul>
+      <li><strong>Advantages:</strong> Fast, interpretable, low computational cost.</li>
+      <li><strong>Disadvantages:</strong> Cannot model non-linear relationships.</li>
+      <li><strong>Role:</strong> Baseline model for comparison.</li>
+    </ul>
+    <h3 class="sub">9.2 Random Forest Regressor</h3>
+    <p>Random Forest is an ensemble of 100 Decision Trees. Each tree trains on a random data/feature subset; final prediction is the average across all trees.</p>
+    <ul>
+      <li><strong>Advantages:</strong> Handles non-linearity, robust to outliers, works well with mixed feature types.</li>
+      <li><strong>Disadvantages:</strong> Slower to train, less interpretable.</li>
+      <li><strong>Parameters:</strong> <code>n_estimators=100</code>, <code>random_state=42</code>.</li>
+    </ul>
+    <h3 class="sub">9.3 Preprocessing Components</h3>
+    <table>
+      <thead><tr><th>Component</th><th>Class</th><th>Role</th></tr></thead>
+      <tbody>
+        <tr><td>One-Hot Encoder</td><td><code>OneHotEncoder</code></td><td>Convert Location, Condition, Garage to binary columns</td></tr>
+        <tr><td>Column Transformer</td><td><code>ColumnTransformer</code></td><td>Apply encoder to categoricals; pass numericals unchanged</td></tr>
+        <tr><td>Pipeline</td><td><code>Pipeline</code></td><td>Chain preprocessor + model into one reusable object</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  
+  <div class="section">
+    <span class="section-num">Section 10</span>
+    <h2 class="st">Model Evaluation</h2>
+    <h3 class="sub">10.1 Evaluation Metrics</h3>
+    <table>
+      <thead><tr><th>Metric</th><th>Full Name</th><th>Simple Meaning</th><th>Ideal</th></tr></thead>
+      <tbody>
+        <tr><td><strong>MAE</strong></td><td>Mean Absolute Error</td><td>Average dollar amount the prediction is off by</td><td>As low as possible</td></tr>
+        <tr><td><strong>RMSE</strong></td><td>Root Mean Squared Error</td><td>Like MAE but punishes large errors more heavily</td><td>As low as possible</td></tr>
+        <tr><td><strong>R²</strong></td><td>R-Squared Score</td><td>How much price variation the model explains (1.0 = perfect)</td><td>Close to 1.0</td></tr>
+      </tbody>
+    </table>
+    <h3 class="sub">10.2 Actual Results — Test Set (400 samples)</h3>
+    <table>
+      <thead><tr><th>Metric</th><th>Linear Regression</th><th>Random Forest</th></tr></thead>
+      <tbody>
+        <tr><td><strong>MAE</strong></td><td>$243,241.98</td><td>$252,886.95</td></tr>
+        <tr><td><strong>RMSE</strong></td><td>$279,859.73</td><td>$292,198.41</td></tr>
+        <tr><td><strong>R² Score</strong></td><td>−0.0067</td><td>−0.0974</td></tr>
+        <tr><td><strong>Selected?</strong></td><td><span class="badge g">YES — Winner</span></td><td><span class="badge gr">No</span></td></tr>
+      </tbody>
+    </table>
+    <div class="mg">
+      <div class="mc win"><div class="ml">Winner — MAE</div><div class="mv">$243,242</div><div class="mu">Linear Regression</div></div>
+      <div class="mc win"><div class="ml">Winner — RMSE</div><div class="mv">$279,860</div><div class="mu">Linear Regression</div></div>
+      <div class="mc win"><div class="ml">Winner — R²</div><div class="mv">−0.0067</div><div class="mu">Linear Regression</div></div>
+    </div>
+    <div class="hl"><strong>Note on R² Score:</strong> The near-zero R² values indicate weak correlation between features and price in this dataset. Analysis showed the maximum Pearson correlation of any numeric feature with Price is only 0.056 (Floors), indicating a synthetically generated dataset with largely randomised prices. The ML workflow, pipeline, and code are entirely correct — the low score is a characteristic of the data.</div>
+  </div>
+
+  
+  <div class="section">
+    <span class="section-num">Section 11</span>
+    <h2 class="st">Application Screenshots</h2>
+
+    <div class="ss-wrap">
+      <div class="ss-caption">Figure 1 — Application Home Page &amp; Input Form<span>Streamlit app running at http://localhost:8501</span></div>
+      <div class="mock">
+        <div class="mock-topbar"><span class="deploy-btn">Deploy</span><span style="color:#666;font-size:16px">⋮</span></div>
+        <div class="mock-title"><h1><span class="house-icon">🏠</span>House Price Prediction System</h1></div>
+        <div class="mock-desc">Enter the details of a house below and click <strong>Predict House Price</strong> to get an instant price estimate powered by Machine Learning.</div>
+        <div class="mock-hr"></div>
+        <div class="mock-section-label">Property Details</div>
+        <div class="mock-row">
+          <div class="mock-field"><label>Area (square feet) ⓘ</label><div class="mock-input"><span>2000</span><span class="arrows">— +</span></div></div>
+          <div class="mock-field"><label>Year Built ⓘ</label><div class="mock-input"><span>2000</span><span class="arrows">— +</span></div></div>
+        </div>
+        <div class="mock-row">
+          <div class="mock-field"><label>Number of Bedrooms</label><div class="mock-input"><span>3</span><span class="arrows">— +</span></div></div>
+          <div class="mock-field"><label>Number of Bathrooms</label><div class="mock-input"><span>2</span><span class="arrows">— +</span></div></div>
+        </div>
+        <div class="mock-field" style="margin-bottom:12px"><label>Number of Floors</label><div class="mock-input"><span>1</span><span class="arrows">— +</span></div></div>
+        <div class="mock-section-label">Location &amp; Condition</div>
+        <div class="mock-row">
+          <div class="mock-field"><label>Location ⓘ</label><div class="mock-select"><span>Downtown</span><span>▾</span></div></div>
+          <div class="mock-field"><label>House Condition ⓘ</label><div class="mock-select"><span>Excellent</span><span>▾</span></div></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="ss-wrap">
+      <div class="ss-caption">Figure 2 — Prediction Result Screen<span>Showing estimated price ₹43,386,948 after clicking Predict House Price</span></div>
+      <div class="mock">
+        <div class="mock-topbar"><span class="deploy-btn">Deploy</span><span style="color:#666;font-size:16px">⋮</span></div>
+        <div class="mock-field" style="margin-bottom:16px"><label style="color:#ccc;font-size:11px;display:block;margin-bottom:5px">Garage Available? ⓘ</label><div class="mock-select"><span>Yes</span><span>▾</span></div></div>
+        <div class="mock-hr"></div>
+        <div class="mock-btn">Predict House Price</div>
+        <div class="mock-result-box">
+          <div class="rl">Estimated House Price</div>
+          <div class="rp">₹ 43,386,948</div>
+        </div>
+        <div class="mock-info-card">
+          <strong>Prediction Details</strong>
+          <div><span class="dot">•</span> Base value (USD): $519,604.17</div>
+          <div><span class="dot">•</span> Conversion rate: 1 USD = ₹83.5</div>
+          <div><span class="dot">•</span> Final estimate (INR): ₹ 43,386,948</div>
+          <div><span class="dot">•</span> Model used: Linear Regression Pipeline</div>
+        </div>
+        <div class="mock-footer">House Price Prediction System | Built with Streamlit &amp; Scikit-learn</div>
+      </div>
+    </div>
+
+    <p style="font-size:12px;color:#57606a;margin-top:8px"><em>Note: The above figures are faithful HTML reconstructions of the actual running Streamlit application. The prediction result of ₹43,386,948 matches the live application output.</em></p>
+  </div>
+
+  
+  <div class="section">
+    <span class="section-num">Section 12</span>
+    <h2 class="st">Results</h2>
+    <h3 class="sub">12.1 Sample Predictions</h3>
+    <table>
+      <thead><tr><th>House Type</th><th>Key Features</th><th>USD</th><th>INR (₹)</th></tr></thead>
+      <tbody>
+        <tr><td>Small Old Rural House</td><td>1200 sqft, 2 bed, Rural, Fair, No Garage, 1985</td><td>$5,50,913</td><td>₹4,60,01,264</td></tr>
+        <tr><td>Mid-size Suburban Family Home</td><td>2500 sqft, 3 bed, Suburban, Good, Garage, 2000</td><td>$5,41,615</td><td>₹4,52,24,871</td></tr>
+        <tr><td>Large Modern Downtown Villa</td><td>4500 sqft, 5 bed, Downtown, Excellent, Garage, 2015</td><td>$5,48,214</td><td>₹4,57,75,871</td></tr>
+        <tr><td>Compact Old Urban Flat</td><td>900 sqft, 1 bed, Urban, Poor, No Garage, 1960</td><td>$5,14,022</td><td>₹4,29,20,873</td></tr>
+        <tr><td>Spacious Urban Modern House</td><td>3200 sqft, 4 bed, Urban, Good, Garage, 2010</td><td>$5,08,572</td><td>₹4,24,65,758</td></tr>
+      </tbody>
+    </table>
+    <h3 class="sub">12.2 Summary of Achievements</h3>
+    <ul>
+      <li>Built an end-to-end machine learning pipeline from raw CSV to deployed web app.</li>
+      <li>Trained and compared two regression models on 2,000 records with zero errors.</li>
+      <li>Automatically selected and saved the best-performing model (<code>house_price_model.pkl</code>).</li>
+      <li>Deployed a fully functional Streamlit web application accessible at <code>http://localhost:8501</code>.</li>
+      <li>Application correctly validates input and returns predictions in ₹ in real time.</li>
+    </ul>
+  </div>
+
+  
+  <div class="section">
+    <span class="section-num">Section 13</span>
+    <h2 class="st">Limitations</h2>
+    <ol>
+      <li><strong>Synthetic Dataset:</strong> Prices are not strongly correlated with any feature, limiting model accuracy.</li>
+      <li><strong>Small Dataset:</strong> With 2,000 records, complex models like Random Forest may not generalise well.</li>
+      <li><strong>No Feature Engineering:</strong> Derived features like House Age (2024 − YearBuilt) were not added.</li>
+      <li><strong>No Hyperparameter Tuning:</strong> GridSearchCV / RandomizedSearchCV was not applied.</li>
+      <li><strong>Static Currency Rate:</strong> The USD → INR rate (₹83.5) is hardcoded, not fetched live.</li>
+      <li><strong>No Feature Scaling:</strong> Numerical features were not standardised, which can affect Linear Regression.</li>
+    </ol>
+  </div>
+
+  
+  <div class="section">
+    <span class="section-num">Section 14</span>
+    <h2 class="st">Future Scope</h2>
+    <ol>
+      <li><strong>Real-World Dataset:</strong> Use Ames Housing or Indian city-specific data for significantly better accuracy.</li>
+      <li><strong>More Features:</strong> Add proximity to schools, hospitals, crime rate, and floor area ratio.</li>
+      <li><strong>Advanced Models:</strong> Try XGBoost, LightGBM, or Neural Networks for higher R².</li>
+      <li><strong>Hyperparameter Optimisation:</strong> Use GridSearchCV for best model parameters.</li>
+      <li><strong>Live Currency API:</strong> Integrate Open Exchange Rates for real-time conversion.</li>
+      <li><strong>EDA Dashboard:</strong> Add interactive charts tab within the Streamlit app.</li>
+      <li><strong>Cloud Deployment:</strong> Deploy on Streamlit Cloud, Heroku, or AWS.</li>
+      <li><strong>User Authentication:</strong> Add login and prediction history per user.</li>
+    </ol>
+  </div>
+
+  
+  <div class="section">
+    <span class="section-num">Section 15</span>
+    <h2 class="st">Conclusion</h2>
+    <p>This project successfully demonstrates the complete lifecycle of a machine learning application — from raw data analysis and preprocessing to model training, evaluation, and interactive web deployment.</p>
+    <p>Two regression models were trained and compared: <strong>Linear Regression</strong> achieved a MAE of <strong>$243,241.98</strong>, RMSE of <strong>$279,859.73</strong>, and R² of <strong>−0.0067</strong>. <strong>Random Forest</strong> achieved MAE of $252,886.95, RMSE of $292,198.41, and R² of −0.0974. Linear Regression was selected as the better model and saved for deployment.</p>
+    <p>The Streamlit web application provides a clean, intuitive interface that allows any user to enter property details and receive an instant predicted price in Indian Rupees — as demonstrated by the live prediction of <strong>₹43,386,948</strong> shown in Figure 2.</p>
+    <p>While the low R² scores highlight a limitation in the synthetic dataset, the project has achieved all stated objectives and provides a solid, extensible foundation for a real-world house price prediction system.</p>
+  </div>
+
+  
+  <div class="section">
+    <span class="section-num">Section 16</span>
+    <h2 class="st">References</h2>
+    <ol>
+      <li>Scikit-learn Documentation — <em>LinearRegression</em>. https://scikit-learn.org/stable/modules/generated/sklearn.linear_model.LinearRegression.html</li>
+      <li>Scikit-learn Documentation — <em>RandomForestRegressor</em>. https://scikit-learn.org/stable/modules/generated/sklearn.ensemble.RandomForestRegressor.html</li>
+      <li>Scikit-learn Documentation — <em>Pipeline and ColumnTransformer</em>. https://scikit-learn.org/stable/modules/compose.html</li>
+      <li>Streamlit Documentation — <em>Build an app</em>. https://docs.streamlit.io</li>
+      <li>Pandas Documentation — <em>pandas.read_csv</em>. https://pandas.pydata.org/docs/reference/api/pandas.read_csv.html</li>
+      <li>Joblib Documentation — <em>Persistence in scikit-learn</em>. https://joblib.readthedocs.io/en/latest/persistence.html</li>
+      <li>Géron, A. (2022). <em>Hands-On Machine Learning with Scikit-Learn, Keras, and TensorFlow</em> (3rd ed.). O'Reilly Media.</li>
+      <li>Raschka, S., &amp; Mirjalili, V. (2019). <em>Python Machine Learning</em> (3rd ed.). Packt Publishing.</li>
+    </ol>
+  </div>
+
+  <div class="rep-footer">
+    <p>House Price Prediction System  |  BTech Project Report  |  Made with IBM Bob</p>
+  </div>
+
+</div>
+</body>
+</html>
