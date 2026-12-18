@@ -1,0 +1,31 @@
+# =============================================================
+# House Price Prediction - Python Dependencies
+# =============================================================
+# Install all dependencies with:
+#   pip install -r requirements.txt
+# =============================================================
+
+# --- Data Loading & Manipulation ---
+# Used in: train_model.py, app.py, analyze_dataset.py
+pandas==3.1.2
+
+# --- Numerical Computing ---
+# Used in: train_model.py, analyze_dataset.py
+numpy==2.5.5
+
+# --- Machine Learning (preprocessing, models, evaluation) ---
+# Used in: train_model.py
+scikit-learn==1.10.0
+
+# --- Model Serialisation (save & load trained model) ---
+# Used in: train_model.py, app.py
+joblib==1.6.0
+
+# --- Web Application Framework ---
+# Used in: app.py
+streamlit==1.68.0
+
+# --- Data Visualisation (for EDA and charts) ---
+# Included for future exploratory data analysis use
+matplotlib==3.11.2
+seaborn==0.13.2
